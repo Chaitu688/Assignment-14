@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment 14 - Student API Client</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <h1><span class="cap-mark" aria-hidden="true">🎓</span> Student Management</h1>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="panel list-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">Records</p>
+            <h2>Students</h2>
+          </div>
+          <div class="panel-actions">
+            <button id="add-student-trigger" type="button">Add Student</button>
+            <button id="refresh-button" class="ghost-button" type="button">Refresh</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <input type="search" id="search-input" placeholder="Search by name, course, email, city, or roll number">
+          <button id="search-button" type="button">Search</button>
+        </div>
+
+        <p id="status-message" class="status-message"></p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Roll No</th>
+                <th>Course</th>
+                <th>Age</th>
+                <th>Email</th>
+                <th>City</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="student-table-body">
+              <tr>
+                <td colspan="7" class="empty-state">Loading students...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel details-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">Preview</p>
+            <h2>Student Details</h2>
+          </div>
+        </div>
+        <div id="student-details" class="details-card">
+          <p>Select <strong>View</strong> on any row to see details here.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="form-modal" class="modal hidden">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <section class="modal-card">
+      <div class="panel-heading">
+        <div>
+          <p class="section-kicker">Student Form</p>
+          <h2 id="form-title">Add Student</h2>
+        </div>
+        <button id="cancel-edit" class="ghost-button" type="button">Close</button>
+      </div>
+
+      <form id="student-form">
+        <div class="field-grid">
+          <label>
+            <span>Name <strong class="required-mark">*</strong></span>
+            <input type="text" id="name" name="name" required>
+          </label>
+          <label>
+            <span>Roll Number <strong class="required-mark">*</strong></span>
+            <input type="number" id="rollno" name="rollno" required>
+          </label>
+          <label>
+            <span>Course <strong class="required-mark">*</strong></span>
+            <input type="text" id="course" name="course" required>
+          </label>
+          <label>
+            <span>Age <strong class="required-mark">*</strong></span>
+            <input type="number" id="age" name="age" required>
+          </label>
+          <label>
+            <span>Email <strong class="required-mark">*</strong></span>
+            <input type="email" id="email" name="email" required>
+          </label>
+          <label>
+            <span>City <strong class="required-mark">*</strong></span>
+            <input type="text" id="city" name="city" required>
+          </label>
+        </div>
+
+        <p id="form-message" class="form-message"></p>
+
+        <div class="form-actions">
+          <button id="submit-button" type="submit">Add Student</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
